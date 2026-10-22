@@ -70,7 +70,7 @@ void FMInterfaceTemplate::checkConnection()
   }
 }
 
-void FMInterfaceTemplate::updateSensors(robot_controller::Controller &)
+void FMInterfaceTemplate::updateSensors(robot_controller::Controller & gc)
 {
   checkConnection();
 
@@ -99,6 +99,15 @@ void FMInterfaceTemplate::updateSensors(robot_controller::Controller &)
     return;
   }
   if(!s->position.empty()) has_state_ = true;
+
+  // The part's status as URI::<part>::status. receive() keeps returning the newest state, so state_age grows when the
+  // interface stops sending
+  for(const auto & v : s->status) status_[v.name] = v.value;
+  status_["state_age"] =
+      last_state_stamp_ == 0
+          ? 0.0
+          : std::chrono::duration<double>(std::chrono::steady_clock::now() - last_state_arrival_).count();
+  gc.setStatus(name(), status_);
 }
 
 void FMInterfaceTemplate::updateControl(robot_controller::Controller & gc)

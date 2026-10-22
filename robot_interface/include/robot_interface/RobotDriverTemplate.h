@@ -4,15 +4,18 @@
 #include <robot_interface/driver/WrenchData.h>
 #include <robot_interface/driver/api.h>
 
+#include <map>
 #include <memory>
+#include <string>
 #include <vector>
 
 /// ABI version of the RobotDriver interface below (and of the plugin's create()
 /// signature). Bump it whenever either changes: adding, removing or reordering
 /// a virtual function changes the vtable layout, so a driver built against an
 /// older header would otherwise crash (calling through a missing vtable slot)
-/// instead of failing to load.
-#define ROBOT_DRIVER_ABI_VERSION 4
+/// instead of failing to load. 6: stop() and getStatus(). 5 was getStatus() and
+/// setCommandValues() without stop() (Dhanushvarma's callm line until 2026-12).
+#define ROBOT_DRIVER_ABI_VERSION 6
 
 /// Symbol exported by ROBOT_DRIVER_EXPORT_ABI_VERSION(), checked by
 /// PluginLoader before a driver is created.
@@ -86,6 +89,15 @@ struct ROBOT_DRIVER_DLLAPI RobotDriver
   /// may throw if the robot could not be stopped. Override it unless the
   /// destructor already leaves the robot safe. Does nothing by default.
   virtual void stop() {}
+
+  /// Named status values for the controller, e.g. the robot's safety mode or
+  /// the age of a pose from an external tracker. uri manager puts them in the
+  /// mc_rtc datastore as URI::<part>::status (a robot without parts is its own
+  /// part), with the age of the state as state_age. Empty by default.
+  virtual std::map<std::string, double> getStatus()
+  {
+    return {};
+  }
 };
 
 typedef std::shared_ptr<RobotDriver> RobotDriverPtr;

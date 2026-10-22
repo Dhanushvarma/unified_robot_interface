@@ -163,7 +163,7 @@ scans the plugin directory, it reads that value from every library.
 `load()` refuses a driver whose version differs, or that has none:
 
 ```text
-[PluginLoader] Plugin 'RobotDriverRTDE' (/opt/uri/lib/robot_interface/libRobotDriverRTDE.so) was built against an incompatible interface: ABI version 3 (expected ABI version 4). Rebuild and reinstall it against the current headers.
+[PluginLoader] Plugin 'RobotDriverRTDE' (/opt/uri/lib/robot_interface/libRobotDriverRTDE.so) was built against an incompatible interface: ABI version 4 (expected ABI version 6). Rebuild and reinstall it against the current headers.
 ```
 
 With autostart, the manager receives that message as the init reply and drops
