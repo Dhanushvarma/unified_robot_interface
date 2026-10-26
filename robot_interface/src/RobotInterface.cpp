@@ -11,6 +11,7 @@
 #include <robot_interface/driver/GripperInfo.h>
 
 #include <chrono>
+#include <map>
 #include <sys/prctl.h>
 #include <utility>
 
@@ -303,6 +304,12 @@ void RobotInterface::updateControl()
         link_lost_ = false;
       }
       last_cmd_ = std::move(cmd_opt);
+      if(!last_cmd_->values.empty())
+      {
+        std::map<std::string, double> values;
+        for(const auto & v : last_cmd_->values) values[v.name] = v.value;
+        driver_->setCommandValues(values);
+      }
     }
   }
   else if(!link_lost_)

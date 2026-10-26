@@ -86,6 +86,13 @@ public:
   /// Joint names of the RobotModule `module`, without prefix, in the order
   /// its driver uses. Throws if the module cannot be loaded.
   virtual std::vector<std::string> moduleJointNames(const std::string & module) const = 0;
+
+  /// Named values for the driver of `part`, sent with each command (see
+  /// RobotDriver::setCommandValues). None by default.
+  virtual std::map<std::string, double> commandValues(const std::string & /* part */) const
+  {
+    return {};
+  }
 };
 
 } // namespace robot_controller

@@ -125,6 +125,11 @@ Rules to keep in mind:
   know, as named numbers, e.g. `{"safety_mode", 1}`. The controller reads them
   from its datastore as `URI::<part>::status`, for the part the driver runs
   (a robot without parts is one part named after the robot).
+- **Command values**: override `setCommandValues()` for commands beyond the
+  joints, e.g. a gripper target, as named numbers. The controller (or a
+  plugin) writes them in its datastore as `URI::<part>::command`; the driver
+  gets them with each new command that has some. Act on changes: the same
+  values come with every command until the controller writes new ones.
 
 ### Constructor arguments and `config_path`
 

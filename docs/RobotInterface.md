@@ -112,6 +112,8 @@ contract between URI and a robot:
 | `speedJ(qd)` | yes | in `velocity` mode | Send joint velocities [rad/s] |
 | `tauJ(tau)` | yes | in `torque` mode | Send joint torques [Nm] |
 | `stop()` | no | in `torque` mode, when the loop ends | Bring the robot to a safe state. No command follows, and the driver is destroyed right after. Default: nothing, for drivers whose destructor leaves the robot safe. |
+| `getStatus()` | no | every cycle | Named numbers for the controller, e.g. `{"safety_mode", 1}`; in its datastore as `URI::<part>::status`; default none |
+| `setCommandValues(values)` | no | with each new command that has values, before `servoJ`/`speedJ`/`tauJ` | Named numbers from the controller's datastore entry `URI::<part>::command`, e.g. a gripper target; default ignored |
 | `setDataRead()` | no | not called by `RobotInterface` | Optional hook |
 
 The data types (`IMUData`, `WrenchData`, `GripperInfo`) are plain structs.
@@ -163,7 +165,7 @@ scans the plugin directory, it reads that value from every library.
 `load()` refuses a driver whose version differs, or that has none:
 
 ```text
-[PluginLoader] Plugin 'RobotDriverRTDE' (/opt/uri/lib/robot_interface/libRobotDriverRTDE.so) was built against an incompatible interface: ABI version 4 (expected ABI version 6). Rebuild and reinstall it against the current headers.
+[PluginLoader] Plugin 'RobotDriverRTDE' (/opt/uri/lib/robot_interface/libRobotDriverRTDE.so) was built against an incompatible interface: ABI version 6 (expected ABI version 7). Rebuild and reinstall it against the current headers.
 ```
 
 With autostart, the manager receives that message as the init reply and drops
