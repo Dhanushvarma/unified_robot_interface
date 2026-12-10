@@ -124,7 +124,8 @@ Rules to keep in mind:
 - **Status**: override `getStatus()` for anything else the controller should
   know, as named numbers, e.g. `{"safety_mode", 1}`. The controller reads them
   from its datastore as `URI::<part>::status`, for the part the driver runs
-  (a robot without parts is one part named after the robot).
+  (a robot without parts is one part named after the robot). Return the whole
+  map every time: a key left out keeps its last value.
 - **Command values**: override `setCommandValues()` for commands beyond the
   joints, e.g. a gripper target, as named numbers. The controller (or a
   plugin) writes them in its datastore as `URI::<part>::command`; the driver

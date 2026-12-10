@@ -101,7 +101,8 @@ void FMInterfaceTemplate::updateSensors(robot_controller::Controller & gc)
   if(!s->position.empty()) has_state_ = true;
 
   // The part's status as URI::<part>::status. receive() keeps returning the newest state, so state_age grows when the
-  // interface stops sending
+  // interface stops sending. Entries are only added or updated: a key the driver stops sending keeps its last value,
+  // so a driver sends its whole map every time
   for(const auto & v : s->status) status_[v.name] = v.value;
   status_["state_age"] =
       last_state_stamp_ == 0
