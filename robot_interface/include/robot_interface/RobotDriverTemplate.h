@@ -13,10 +13,15 @@
 /// signature). Bump it whenever either changes: adding, removing or reordering
 /// a virtual function changes the vtable layout, so a driver built against an
 /// older header would otherwise crash (calling through a missing vtable slot)
-/// instead of failing to load. 7: stop(), getStatus() and setCommandValues().
-/// 6: stop() and getStatus(). 5 was getStatus() and setCommandValues() without
-/// stop() (Dhanushvarma's callm line until 2026-12).
-#define ROBOT_DRIVER_ABI_VERSION 7
+/// instead of failing to load.
+///
+/// This fork (Dhanushvarma's callm line) numbers its ABIs from 1000, outside
+/// isri-aist's own sequence, so that a driver built for a future upstream ABI
+/// with another layout cannot load here. 1007: upstream's 4 (stop()) plus
+/// getStatus() and setCommandValues(). Earlier numbers of this line, never to
+/// reuse: 4 and 5 (getStatus(), then setCommandValues(), without stop()), and
+/// 6 and 7 (on the way to 1007, 2026-12).
+#define ROBOT_DRIVER_ABI_VERSION 1007
 
 /// Symbol exported by ROBOT_DRIVER_EXPORT_ABI_VERSION(), checked by
 /// PluginLoader before a driver is created.
