@@ -1,5 +1,12 @@
 # Unified Robot Interface - URI
 
+> **CALL-M line.** This fork's default branch `callm` is the version CALL-M (a UR5e on a TriOrb base, run by
+> the mc_rtc controller CallmWbc) uses; `main` mirrors isri-aist's `main`. The commits each NUC image was built from
+> are tagged `callm-nuc-<date>`. On top of isri-aist, `callm` adds the drivers' status for the controller
+> (`getStatus`), the controller's named command values for the drivers (`setCommandValues`), a command timeout that
+> stops velocity-controlled robots, and optional CPU and real-time priority for the control loops. Its driver ABI
+> numbers (4 and 5) are not isri-aist's: build drivers against this branch.
+
 📖 **Documentation:** https://isri-aist.github.io/unified_robot_interface/
 
 ## Goals
